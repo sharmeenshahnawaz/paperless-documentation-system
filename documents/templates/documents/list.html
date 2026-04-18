@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Documents</title>
+</head>
+<body>
+
+<h2>📄 Document List</h2>
+
+<a href="{% url 'dashboard' %}">⬅ Back to Dashboard</a>
+
+<hr>
+
+<!-- SEARCH BAR -->
+<form method="GET">
+    <input type="text" name="search" placeholder="Search documents..." value="{{ search_query }}">
+    <button type="submit">Search</button>
+</form>
+
+<hr>
+
+<table border="1" cellpadding="10">
+
+    <tr>
+        <th>Title</th>
+        <th>Status</th>
+        <th>Department</th>
+        <th>Uploaded By</th>
+        <th>File</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for doc in docs %}
+    <tr>
+
+        <td>{{ doc.title }}</td>
+
+        <td><b>{{ doc.status }}</b></td>
+
+        <td>{{ doc.current_department }}</td>
+
+        <td>{{ doc.uploaded_by }}</td>
+
+        <!-- FILE VIEW / DOWNLOAD -->
+        <td>
+            {% if doc.file %}
+                <a href="{{ doc.file.url }}" target="_blank">View</a>
+                |
+                <a href="{{ doc.file.url }}" download>Download</a>
+            {% else %}
+                No file
+            {% endif %}
+        </td>
+
+        <!-- ACTIONS -->
+        <td>
+
+            {% if role == 'student' or role == 'staff' %}
+                <a href="{% url 'forward_document' doc.id %}">Forward</a>
+            {% endif %}
+
+            {% if role == 'manager' %}
+                <a href="{% url 'approve_document' doc.id %}">Approve</a>
+                |
+                <a href="{% url 'reject_document' doc.id %}">Reject</a>
+            {% endif %}
+
+        </td>
+
+    </tr>
+
+    {% empty %}
+    <tr>
+        <td colspan="6">No documents found</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+</body>
+</html>
