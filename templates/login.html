@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+</head>
+<body>
+
+<h2>Login</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <input type="text" name="username" placeholder="Username"><br><br>
+    <input type="password" name="password" placeholder="Password"><br><br>
+    <button type="submit">Login</button>
+    <p>
+    <a href="/reset_password/">Forgot Password?</a>
+</p>
+</form>
+
+<p>
+    Don't have an account?
+    <a href="/documents/register/">Create account</a>
+</p>
+
+<p>
+    <a href="/reset_password/">Forgot Password?</a>
+</p>
+
+</body>
+</html>

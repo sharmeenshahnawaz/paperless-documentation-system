@@ -1,122 +1,118 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Dashboard</title>
+{% extends 'base.html' %}
 
-    <style>
-        body {
-            font-family: Arial;
-            background: #f4f6f9;
-            margin: 0;
-        }
+{% block content %}
 
-        .header {
-            background: #2c3e50;
-            color: white;
-            padding: 15px;
-            text-align: center;
-        }
+<style>
+    .role-badge{
+        display:inline-block;
+        padding:10px 18px;
+        border-radius:30px;
+        background:linear-gradient(to right,#4facfe,#00f2fe);
+        color:white;
+        font-weight:600;
+        margin-bottom:25px;
+    }
 
-        .container {
-            padding: 20px;
-        }
+    .cards{
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+        gap:20px;
+    }
 
-        .role {
-            background: #3498db;
-            color: white;
-            padding: 8px 12px;
-            display: inline-block;
-            border-radius: 5px;
-            margin-bottom: 15px;
-        }
+    .card-box{
+        background:white;
+        padding:25px;
+        border-radius:20px;
+        box-shadow:0 10px 25px rgba(0,0,0,0.08);
+        text-align:center;
+        transition:0.3s;
+    }
 
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 15px;
-        }
+    .card-box:hover{
+        transform:translateY(-8px);
+    }
 
-        .card {
-            background: white;
-            padding: 15px;
-            border-radius: 10px;
-            text-align: center;
-            box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
-        }
+    .card-box h2{
+        font-size:34px;
+        margin-bottom:10px;
+        font-weight:bold;
+    }
 
-        .card h2 {
-            margin: 0;
-        }
+    .total h2{color:#2c3e50;}
+    .pending h2{color:#f39c12;}
+    .forwarded h2{color:#3498db;}
+    .approved h2{color:#27ae60;}
+    .rejected h2{color:#e74c3c;}
 
-        .total { border-left: 5px solid #2c3e50; }
-        .pending { border-left: 5px solid orange; }
-        .forwarded { border-left: 5px solid blue; }
-        .approved { border-left: 5px solid green; }
-        .rejected { border-left: 5px solid red; }
+    .action-buttons{
+        margin-top:30px;
+    }
 
-        .btn {
-            display: inline-block;
-            margin-top: 10px;
-            padding: 8px 12px;
-            background: #2c3e50;
-            color: white;
-            text-decoration: none;
-            border-radius: 5px;
-        }
+    .btn-custom{
+        padding:12px 20px;
+        border:none;
+        border-radius:12px;
+        text-decoration:none;
+        color:white;
+        margin-right:10px;
+        display:inline-block;
+        transition:0.3s;
+    }
 
-    </style>
-</head>
+    .btn-view{
+        background:#2a5298;
+    }
 
-<body>
+    .btn-upload{
+        background:#27ae60;
+    }
 
-<div class="header">
-    📄 Paperless Document System
+    .btn-custom:hover{
+        opacity:0.9;
+        transform:translateY(-3px);
+        color:white;
+    }
+</style>
+
+<div class="role-badge">
+    Logged in as: {{ role|title }}
 </div>
 
-<div class="container">
+<div class="cards">
 
-    <div class="role">
-        Logged in as: {{ role|title }}
+    <div class="card-box total">
+        <h2>{{ total_docs }}</h2>
+        <p>Total Documents</p>
     </div>
 
-    <div class="cards">
-
-        <div class="card total">
-            <h2>{{ total_docs }}</h2>
-            <p>Total Documents</p>
-        </div>
-
-        <div class="card pending">
-            <h2>{{ pending }}</h2>
-            <p>Pending</p>
-        </div>
-
-        <div class="card forwarded">
-            <h2>{{ forwarded }}</h2>
-            <p>Forwarded</p>
-        </div>
-
-        <div class="card approved">
-            <h2>{{ approved }}</h2>
-            <p>Approved</p>
-        </div>
-
-        <div class="card rejected">
-            <h2>{{ rejected }}</h2>
-            <p>Rejected</p>
-        </div>
-
+    <div class="card-box pending">
+        <h2>{{ pending }}</h2>
+        <p>Pending</p>
     </div>
 
-    <br>
+    <div class="card-box forwarded">
+        <h2>{{ forwarded }}</h2>
+        <p>Forwarded</p>
+    </div>
 
-    <a class="btn" href="{% url 'document_list' %}">View Documents</a>
+    <div class="card-box approved">
+        <h2>{{ approved }}</h2>
+        <p>Approved</p>
+    </div>
+
+    <div class="card-box rejected">
+        <h2>{{ rejected }}</h2>
+        <p>Rejected</p>
+    </div>
+
+</div>
+
+<div class="action-buttons">
+    <a class="btn-custom btn-view" href="{% url 'document_list' %}">View Documents</a>
 
     {% if role == 'student' %}
-        <a class="btn" href="{% url 'upload_document' %}">Upload Document</a>
+        <a class="btn-custom btn-upload" href="{% url 'upload_document' %}">Upload Document</a>
     {% endif %}
-
 </div>
 
-</body>
-</html>
+{% endblock %}
